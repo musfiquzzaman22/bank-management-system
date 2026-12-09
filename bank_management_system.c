@@ -2,8 +2,8 @@
  * Bank Management System
  * ----------------------
  * A simple menu-based banking program written in C.
- * So far the user can create an account and check the
- * balance. More features will be added step by step.
+ * The user can create an account, deposit money and
+ * check the balance.
  *
  * Author: Md. Musfiquzzaman
  */
@@ -16,6 +16,7 @@ int main(void)
     int account_number = 0;
     double balance = 0.0;
     int choice;
+    double amount;
     int has_account = 0;
 
     printf("=====================================\n");
@@ -25,8 +26,9 @@ int main(void)
     while (1) {
         printf("\n--------- MENU ---------\n");
         printf("1. Create Account\n");
-        printf("2. Check Balance\n");
-        printf("3. Exit\n");
+        printf("2. Deposit Money\n");
+        printf("3. Check Balance\n");
+        printf("4. Exit\n");
         printf("Enter your choice: ");
 
         if (scanf("%d", &choice) != 1) {
@@ -50,11 +52,24 @@ int main(void)
                 printf("Please create an account first.\n");
                 continue;
             }
+            printf("Enter deposit amount: ");
+            scanf("%lf", &amount);
+            if (amount <= 0) {
+                printf("Amount must be positive.\n");
+                continue;
+            }
+            balance += amount;
+            printf("Deposit successful. New balance: %.2f\n", balance);
+        } else if (choice == 3) {
+            if (!has_account) {
+                printf("Please create an account first.\n");
+                continue;
+            }
             printf("\n--- Account Details ---\n");
             printf("Name           : %s\n", name);
             printf("Account Number : %d\n", account_number);
             printf("Balance        : %.2f\n", balance);
-        } else if (choice == 3) {
+        } else if (choice == 4) {
             printf("Thank you for using our bank. Goodbye!\n");
             break;
         } else {
