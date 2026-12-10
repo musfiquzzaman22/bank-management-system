@@ -2,8 +2,13 @@
  * Bank Management System
  * ----------------------
  * A simple menu-based banking program written in C.
- * Now the bank can hold many accounts at the same time,
- * stored in an array of structs.
+ *
+ * Features:
+ *  - Create multiple accounts
+ *  - Deposit and withdraw money
+ *  - Check balance and account details
+ *  - Search for an account by its number
+ *  - View all accounts in a list
  *
  * Author: Md. Musfiquzzaman
  */
@@ -112,6 +117,14 @@ void withdraw(void)
     printf("Withdrawal successful. New balance: %.2f\n", accounts[index].balance);
 }
 
+void show_account(int index)
+{
+    printf("\n--- Account Details ---\n");
+    printf("Name           : %s\n", accounts[index].name);
+    printf("Account Number : %d\n", accounts[index].number);
+    printf("Balance        : %.2f\n", accounts[index].balance);
+}
+
 void check_account(void)
 {
     int number, index;
@@ -123,11 +136,24 @@ void check_account(void)
         printf("Account not found.\n");
         return;
     }
+    show_account(index);
+}
 
-    printf("\n--- Account Details ---\n");
-    printf("Name           : %s\n", accounts[index].name);
-    printf("Account Number : %d\n", accounts[index].number);
-    printf("Balance        : %.2f\n", accounts[index].balance);
+void list_accounts(void)
+{
+    int i;
+
+    if (account_count == 0) {
+        printf("No accounts yet.\n");
+        return;
+    }
+
+    printf("\n--- All Accounts (%d) ---\n", account_count);
+    for (i = 0; i < account_count; i++) {
+        printf("%d. %s (Account No: %d) - Balance: %.2f\n",
+               i + 1, accounts[i].name, accounts[i].number,
+               accounts[i].balance);
+    }
 }
 
 int main(void)
@@ -144,7 +170,8 @@ int main(void)
         printf("2. Deposit Money\n");
         printf("3. Withdraw Money\n");
         printf("4. Check Account Details\n");
-        printf("5. Exit\n");
+        printf("5. List All Accounts\n");
+        printf("6. Exit\n");
         printf("Enter your choice: ");
 
         if (scanf("%d", &choice) != 1) {
@@ -160,7 +187,9 @@ int main(void)
             withdraw();
         else if (choice == 4)
             check_account();
-        else if (choice == 5) {
+        else if (choice == 5)
+            list_accounts();
+        else if (choice == 6) {
             printf("Thank you for using our bank. Goodbye!\n");
             break;
         } else {
